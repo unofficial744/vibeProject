@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skill School – Learn Real Skills</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0e0c09;
+    --paper: #faf8f3;
+    --cream: #f2ede0;
+    --accent: #c8491a;
+    --accent-dark: #9e3512;
+    --accent-light: #fdeee8;
+    --sage: #3d5a4a;
+    --gold: #c9960c;
+    --muted: #6b6457;
+    --border: #e0d9cc;
+    --white: #ffffff;
+    --radius: 16px;
+    --nav-h: 68px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    height: var(--nav-h);
+    background: rgba(250,248,243,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center;
+    padding: 0 5vw;
+  }
+
+  .nav-inner {
+    width: 100%; max-width: 1200px; margin: auto;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+
+  .logo {
+    font-family: 'Fraunces', serif;
+    font-size: 1.5rem; font-weight: 700;
+    color: var(--ink); text-decoration: none;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .logo-mark {
+    width: 34px; height: 34px;
+    background: var(--accent);
+    border-radius: 8px;
+    display: grid; place-items: center;
+    color: white; font-size: 1.1rem; font-weight: 700;
+  }
+
+  .nav-links { display: flex; align-items: center; gap: 2rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--muted);
+    font-size: 0.9rem; font-weight: 500;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+
+  .nav-cta {
+    background: var(--ink) !important;
+    color: white !important;
+    padding: 0.5rem 1.25rem;
+    border-radius: 100px !important;
+    font-size: 0.85rem !important;
+    transition: background .2s, transform .15s !important;
+  }
+  .nav-cta:hover { background: var(--accent) !important; transform: translateY(-1px); }
+
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px;
+    cursor: pointer; padding: 4px; border: none; background: none;
+  }
+  .hamburger span { display: block; width: 24px; height: 2px; background: var(--ink); border-radius: 2px; transition: .3s; }
+
+  .mobile-menu {
+    display: none; position: fixed; top: var(--nav-h); left: 0; right: 0;
+    background: var(--paper); padding: 1.5rem 5vw;
+    border-bottom: 1px solid var(--border); z-index: 99;
+    flex-direction: column; gap: 1rem;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a { text-decoration: none; color: var(--ink); font-weight: 500; font-size: 1rem; padding: .5rem 0; border-bottom: 1px solid var(--border); }
+
+  /* ── HERO ── */
+  #home {
+    min-height: 100vh;
+    padding: calc(var(--nav-h) + 5vh) 5vw 6rem;
+    display: flex; align-items: center;
+    background: var(--paper);
+    position: relative; overflow: hidden;
+  }
+
+  .hero-bg-text {
+    position: absolute; top: 50%; right: -2%; transform: translateY(-50%);
+    font-family: 'Fraunces', serif; font-size: clamp(8rem, 18vw, 22rem);
+    font-weight: 700; color: rgba(14,12,9,0.04);
+    line-height: 1; pointer-events: none; user-select: none; white-space: nowrap;
+  }
+
+  .hero-inner {
+    max-width: 1200px; margin: auto; width: 100%;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+    position: relative;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--accent-light); border: 1px solid #f3c9b8;
+    border-radius: 100px; padding: 6px 14px;
+    font-size: 0.8rem; color: var(--accent); font-weight: 500;
+    margin-bottom: 1.5rem;
+    animation: fadeUp .6s ease both;
+  }
+
+  .hero-badge-dot { width: 7px; height: 7px; background: var(--accent); border-radius: 50%; animation: pulse 2s infinite; }
+
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2.6rem, 5vw, 4.2rem);
+    line-height: 1.1; font-weight: 700; color: var(--ink);
+    margin-bottom: 1.5rem;
+    animation: fadeUp .6s .1s ease both;
+  }
+
+  h1 em { font-style: italic; color: var(--accent); }
+
+  .hero-sub {
+    font-size: 1.1rem; color: var(--muted); line-height: 1.7;
+    max-width: 480px; margin-bottom: 2.5rem;
+    animation: fadeUp .6s .2s ease both;
+  }
+
+  .hero-actions {
+    display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp .6s .3s ease both;
+  }
+
+  .btn-primary {
+    background: var(--accent); color: white;
+    padding: 0.9rem 2rem; border-radius: 100px;
+    font-weight: 500; font-size: 1rem; text-decoration: none;
+    border: none; cursor: pointer;
+    transition: background .2s, transform .15s, box-shadow .2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--accent-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(200,73,26,.25); }
+
+  .btn-outline {
+    color: var(--ink); border: 1.5px solid var(--border);
+    padding: 0.9rem 2rem; border-radius: 100px;
+    font-weight: 500; font-size: 1rem; text-decoration: none;
+    transition: border-color .2s, color .2s;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--ink); color: var(--accent); }
+
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 3rem; padding-top: 2rem;
+    border-top: 1px solid var(--border);
+    animation: fadeUp .6s .4s ease both;
+  }
+
+  .stat-num {
+    font-family: 'Fraunces', serif; font-size: 2rem; font-weight: 700; color: var(--ink);
+    line-height: 1;
+  }
+  .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+
+  .hero-visual {
+    animation: fadeUp .7s .2s ease both;
+    position: relative;
+  }
+
+  .hero-card-stack { position: relative; height: 460px; }
+
+  .hero-card {
+    position: absolute;
+    background: white; border-radius: 20px;
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    box-shadow: 0 4px 24px rgba(14,12,9,.06);
+  }
+
+  .hc-main {
+    width: 100%; bottom: 0; left: 0;
+    background: var(--ink); color: white; border: none;
+    padding: 2rem;
+  }
+
+  .hc-main-tag { font-size: 0.75rem; opacity: .5; text-transform: uppercase; letter-spacing: .08em; margin-bottom: .75rem; }
+  .hc-main-title { font-family: 'Fraunces', serif; font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem; }
+  .hc-pill {
+    display: inline-block; background: rgba(255,255,255,.15);
+    border-radius: 100px; padding: 4px 12px; font-size: 0.78rem; margin: 3px;
+  }
+
+  .hc-float {
+    width: 60%; top: 0; right: 0;
+  }
+
+  .hc-float-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    display: grid; place-items: center; font-size: 1.3rem;
+    margin-bottom: .75rem;
+  }
+
+  .hc-float-label { font-size: 0.78rem; color: var(--muted); margin-bottom: .25rem; }
+  .hc-float-val { font-family: 'Fraunces', serif; font-size: 1.3rem; font-weight: 700; }
+
+  .hc-mini {
+    width: 52%; top: 52%; left: 0; transform: translateY(-50%);
+  }
+  .hc-mini-row { display: flex; align-items: center; gap: .75rem; margin-bottom: .75rem; }
+  .hc-mini-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--accent-light); color: var(--accent);
+    display: grid; place-items: center; font-weight: 700; font-size: .85rem;
+    flex-shrink: 0;
+  }
+  .hc-mini-name { font-weight: 500; font-size: .85rem; }
+  .hc-mini-role { font-size: .75rem; color: var(--muted); }
+  .hc-mini-badge { margin-top: .5rem; display: inline-block; background: #e8f5ee; color: #1d6a3e; font-size: .75rem; padding: 3px 10px; border-radius: 100px; }
+
+  /* ── SECTIONS SHARED ── */
+  section { padding: 6rem 5vw; }
+  .section-inner { max-width: 1200px; margin: auto; }
+  .section-tag {
+    display: inline-block;
+    font-size: 0.78rem; font-weight: 500;
+    color: var(--accent); text-transform: uppercase; letter-spacing: .1em;
+    margin-bottom: 1rem;
+  }
+  h2 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700; line-height: 1.15; color: var(--ink);
+    margin-bottom: 1rem;
+  }
+  h2 em { font-style: italic; color: var(--accent); }
+  .section-lead { font-size: 1.1rem; color: var(--muted); max-width: 560px; line-height: 1.7; }
+
+  /* ── ABOUT ── */
+  #about { background: var(--cream); }
+
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: center; margin-top: 3rem;
+  }
+
+  .about-text p { color: var(--muted); line-height: 1.8; margin-bottom: 1.2rem; }
+
+  .mission-block {
+    border-left: 3px solid var(--accent);
+    padding-left: 1.25rem; margin: 2rem 0;
+    font-family: 'Fraunces', serif;
+    font-size: 1.15rem; color: var(--ink); font-style: italic;
+    line-height: 1.6;
+  }
+
+  .about-values { display: flex; flex-direction: column; gap: 1rem; }
+
+  .value-item {
+    background: white; border-radius: 14px; padding: 1.25rem 1.5rem;
+    border: 1px solid var(--border);
+    display: flex; align-items: flex-start; gap: 1rem;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .value-item:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(14,12,9,.06); }
+
+  .value-icon {
+    width: 42px; height: 42px; border-radius: 10px;
+    display: grid; place-items: center; font-size: 1.2rem; flex-shrink: 0;
+  }
+
+  .value-title { font-weight: 500; color: var(--ink); font-size: .95rem; margin-bottom: .25rem; }
+  .value-desc { font-size: .85rem; color: var(--muted); }
+
+  /* ── WORKSHOPS ── */
+  #workshops { background: var(--paper); }
+
+  .workshops-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem; flex-wrap: wrap; gap: 1rem; }
+
+  .workshop-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .workshop-card {
+    background: white; border-radius: 20px;
+    border: 1px solid var(--border); overflow: hidden;
+    transition: transform .25s, box-shadow .25s;
+    cursor: default;
+  }
+  .workshop-card:hover { transform: translateY(-5px); box-shadow: 0 16px 40px rgba(14,12,9,.1); }
+
+  .wc-header {
+    padding: 1.75rem 1.75rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .wc-icon {
+    width: 52px; height: 52px; border-radius: 14px;
+    display: grid; place-items: center; font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .wc-title { font-family: 'Fraunces', serif; font-size: 1.2rem; font-weight: 700; margin-bottom: .4rem; color: var(--ink); }
+  .wc-desc { font-size: .87rem; color: var(--muted); line-height: 1.6; }
+
+  .wc-body { padding: 1.25rem 1.75rem; }
+
+  .wc-tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+  .wc-tag {
+    font-size: 0.72rem; padding: 3px 10px; border-radius: 100px;
+    font-weight: 500; border: 1px solid;
+  }
+
+  .wc-meta { display: flex; justify-content: space-between; align-items: center; }
+  .wc-duration { font-size: .8rem; color: var(--muted); }
+  .wc-level {
+    font-size: .75rem; padding: 3px 10px; border-radius: 100px;
+    background: #e8f5ee; color: #1d6a3e; font-weight: 500;
+  }
+
+  /* ── BENEFITS ── */
+  #benefits { background: var(--ink); color: white; }
+  #benefits .section-tag { color: #e8a07a; }
+  #benefits h2 { color: white; }
+  #benefits .section-lead { color: rgba(255,255,255,.6); }
+
+  .benefits-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem; margin-top: 3rem;
+  }
+
+  .benefit-card {
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 18px; padding: 1.75rem;
+    transition: background .2s;
+  }
+  .benefit-card:hover { background: rgba(255,255,255,.08); }
+
+  .benefit-num {
+    font-family: 'Fraunces', serif; font-size: 3rem; font-weight: 700;
+    color: rgba(255,255,255,.12); line-height: 1; margin-bottom: .5rem;
+  }
+
+  .benefit-icon {
+    font-size: 1.6rem; margin-bottom: 1rem;
+    width: 50px; height: 50px; border-radius: 12px;
+    background: rgba(200,73,26,.3);
+    display: grid; place-items: center;
+  }
+
+  .benefit-title { font-weight: 500; font-size: 1.05rem; margin-bottom: .5rem; color: white; }
+  .benefit-desc { font-size: .87rem; color: rgba(255,255,255,.55); line-height: 1.65; }
+
+  /* ── REGISTRATION ── */
+  #contact { background: var(--cream); }
+
+  .reg-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 5rem; align-items: start; margin-top: 3rem; }
+
+  .reg-info { }
+  .reg-info p { color: var(--muted); line-height: 1.8; margin-bottom: 2rem; }
+
+  .contact-list { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-item { display: flex; align-items: flex-start; gap: .75rem; }
+  .contact-icon {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: var(--accent-light); color: var(--accent);
+    display: grid; place-items: center; font-size: 1rem; flex-shrink: 0;
+  }
+  .contact-label { font-size: .78rem; color: var(--muted); }
+  .contact-val { font-weight: 500; font-size: .92rem; color: var(--ink); }
+
+  .reg-form-wrap {
+    background: white; border-radius: 24px;
+    padding: 2.5rem; border: 1px solid var(--border);
+  }
+
+  .form-title { font-family: 'Fraunces', serif; font-size: 1.5rem; font-weight: 700; margin-bottom: .4rem; }
+  .form-sub { font-size: .87rem; color: var(--muted); margin-bottom: 2rem; }
+
+  .form-group { margin-bottom: 1.25rem; }
+  label { display: block; font-size: .82rem; font-weight: 500; color: var(--ink); margin-bottom: .4rem; }
+
+  input, select, textarea {
+    width: 100%; padding: .75rem 1rem;
+    border: 1.5px solid var(--border);
+    border-radius: 10px; font-family: 'DM Sans', sans-serif;
+    font-size: .92rem; color: var(--ink);
+    background: var(--paper);
+    transition: border-color .2s, box-shadow .2s;
+    outline: none;
+    appearance: none;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(200,73,26,.1);
+  }
+  input::placeholder, textarea::placeholder { color: #b5afa6; }
+
+  select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%236b6457' d='M1 1l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; padding-right: 2.5rem; cursor: pointer; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .btn-submit {
+    width: 100%; padding: 1rem;
+    background: var(--accent); color: white;
+    border: none; border-radius: 12px;
+    font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 500;
+    cursor: pointer; transition: background .2s, transform .15s, box-shadow .2s;
+    margin-top: .5rem;
+  }
+  .btn-submit:hover { background: var(--accent-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(200,73,26,.25); }
+
+  .form-note { font-size: .75rem; color: var(--muted); text-align: center; margin-top: 1rem; }
+
+  .success-msg {
+    display: none; text-align: center; padding: 2rem;
+    background: #e8f5ee; border-radius: 14px; margin-top: 1rem;
+  }
+  .success-msg.show { display: block; }
+  .success-icon { font-size: 2.5rem; margin-bottom: .75rem; }
+  .success-title { font-family: 'Fraunces', serif; font-size: 1.3rem; font-weight: 700; color: #1d6a3e; }
+  .success-text { font-size: .87rem; color: #3d7a52; margin-top: .4rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink); color: white;
+    padding: 4rem 5vw 2rem;
+  }
+
+  .footer-inner { max-width: 1200px; margin: auto; }
+
+  .footer-top {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr;
+    gap: 3rem; padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(255,255,255,.1);
+  }
+
+  .footer-brand .logo { color: white; margin-bottom: 1rem; display: inline-flex; }
+  .footer-brand p { font-size: .87rem; color: rgba(255,255,255,.5); line-height: 1.7; max-width: 260px; }
+
+  .footer-col-title { font-weight: 600; font-size: .85rem; text-transform: uppercase; letter-spacing: .08em; color: rgba(255,255,255,.4); margin-bottom: 1.25rem; }
+
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: .65rem; }
+  .footer-links a { text-decoration: none; color: rgba(255,255,255,.6); font-size: .87rem; transition: color .2s; }
+  .footer-links a:hover { color: white; }
+
+  .social-links { display: flex; gap: .75rem; margin-top: 1rem; }
+  .social-link {
+    width: 38px; height: 38px; border-radius: 10px;
+    border: 1px solid rgba(255,255,255,.15);
+    display: grid; place-items: center; font-size: .9rem;
+    color: rgba(255,255,255,.6); text-decoration: none;
+    transition: background .2s, color .2s;
+  }
+  .social-link:hover { background: rgba(255,255,255,.1); color: white; }
+
+  .footer-contact-item { display: flex; gap: .6rem; font-size: .87rem; color: rgba(255,255,255,.6); margin-bottom: .65rem; align-items: flex-start; }
+
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 2rem; flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-copy { font-size: .82rem; color: rgba(255,255,255,.35); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(28px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-visual { display: none; }
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .reg-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 600px) {
+    .hero-stats { gap: 1.5rem; }
+    .footer-top { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+    section { padding: 4rem 5vw; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="#home">
+      <div class="logo-mark">S</div>
+      Skill School
+    </a>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#workshops">Workshops</a></li>
+      <li><a href="#contact" class="nav-cta">Register Now</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#home">Home</a>
+  <a href="#about">About</a>
+  <a href="#workshops">Workshops</a>
+  <a href="#benefits">Benefits</a>
+  <a href="#contact">Register</a>
+</div>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-bg-text">Skills</div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <div class="hero-badge-dot"></div>
+        Now enrolling for 2025 batches
+      </div>
+      <h1>Learn <em>Real Skills</em> with Skill School</h1>
+      <p class="hero-sub">We bring hands-on, industry-grade workshops directly to colleges — empowering students with skills that actually get them hired.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Register for Workshop</a>
+        <a href="#workshops" class="btn-outline">Explore Workshops</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">2,400+</div>
+          <div class="stat-label">Students trained</div>
+        </div>
+        <div>
+          <div class="stat-num">40+</div>
+          <div class="stat-label">College partners</div>
+        </div>
+        <div>
+          <div class="stat-num">95%</div>
+          <div class="stat-label">Satisfaction rate</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-card-stack">
+        <div class="hero-card hc-main">
+          <div class="hc-main-tag">Current Workshop</div>
+          <div class="hc-main-title">Web Development Bootcamp</div>
+          <div>
+            <span class="hc-pill">HTML/CSS</span>
+            <span class="hc-pill">JavaScript</span>
+            <span class="hc-pill">React</span>
+            <span class="hc-pill">Node.js</span>
+            <span class="hc-pill">Projects</span>
+          </div>
+        </div>
+        <div class="hero-card hc-float">
+          <div class="hc-float-icon" style="background:#fdeee8;">🎓</div>
+          <div class="hc-float-label">Enrolled this month</div>
+          <div class="hc-float-val">348 Students</div>
+        </div>
+        <div class="hero-card hc-mini">
+          <div class="hc-mini-row">
+            <div class="hc-mini-avatar">AK</div>
+            <div>
+              <div class="hc-mini-name">Arjun Kumar</div>
+              <div class="hc-mini-role">SRM University · AI Track</div>
+            </div>
+          </div>
+          <div class="hc-mini-badge">✓ Certificate earned</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-tag">Who we are</div>
+    <h2>Bridging the gap between <em>classrooms</em> and careers</h2>
+    <div class="about-grid reveal">
+      <div class="about-text">
+        <p>Skill School was founded with a single conviction: that every college student deserves access to practical, industry-relevant training — not just theory from textbooks.</p>
+        <p>We partner directly with colleges and universities to deliver immersive workshops on-campus, removing barriers of cost, commute, and awareness. Our instructors are working professionals who bring real-world context to every session.</p>
+        <div class="mission-block">
+          "Our mission is to make skill-based learning accessible to every student, wherever they study."
+        </div>
+        <a href="#contact" class="btn-primary">Get Involved</a>
+      </div>
+      <div class="about-values">
+        <div class="value-item">
+          <div class="value-icon" style="background:#fdeee8;">🏫</div>
+          <div>
+            <div class="value-title">On-Campus Delivery</div>
+            <div class="value-desc">We come to your college — no travel, no hassle. Students learn in their own environment.</div>
+          </div>
+        </div>
+        <div class="value-item">
+          <div class="value-icon" style="background:#e8f5ee;">💼</div>
+          <div>
+            <div class="value-title">Industry-Led Curriculum</div>
+            <div class="value-desc">Curriculum designed with hiring managers to teach skills employers actually look for.</div>
+          </div>
+        </div>
+        <div class="value-item">
+          <div class="value-icon" style="background:#eef3fd;">🎯</div>
+          <div>
+            <div class="value-title">Project-Based Learning</div>
+            <div class="value-desc">Students build real projects they can add to their portfolio from day one.</div>
+          </div>
+        </div>
+        <div class="value-item">
+          <div class="value-icon" style="background:#fefbe8;">📜</div>
+          <div>
+            <div class="value-title">Certified Outcomes</div>
+            <div class="value-desc">Earn a verified certificate upon completion, recognised by our industry partners.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORKSHOPS -->
+<section id="workshops">
+  <div class="section-inner">
+    <div class="workshops-header reveal">
+      <div>
+        <div class="section-tag">What we teach</div>
+        <h2>Our <em>workshops</em></h2>
+      </div>
+      <p class="section-lead">Hands-on programs designed for modern careers, delivered right at your campus.</p>
+    </div>
+    <div class="workshop-grid">
+      <div class="workshop-card reveal">
+        <div class="wc-header">
+          <div class="wc-icon" style="background:#fdeee8;">🌐</div>
+          <div class="wc-title">Web Development</div>
+          <div class="wc-desc">From HTML fundamentals to deploying full-stack applications with modern frameworks.</div>
+        </div>
+        <div class="wc-body">
+          <div class="wc-tags">
+            <span class="wc-tag" style="background:#fdeee8;color:#9e3512;border-color:#f3c9b8;">HTML/CSS</span>
+            <span class="wc-tag" style="background:#fdeee8;color:#9e3512;border-color:#f3c9b8;">JavaScript</span>
+            <span class="wc-tag" style="background:#fdeee8;color:#9e3512;border-color:#f3c9b8;">React</span>
+          </div>
+          <div class="wc-meta">
+            <span class="wc-duration">⏱ 6 weeks · 36 hrs</span>
+            <span class="wc-level">Beginner friendly</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="workshop-card reveal" style="transition-delay:.1s">
+        <div class="wc-header">
+          <div class="wc-icon" style="background:#eef3fd;">🤖</div>
+          <div class="wc-title">AI & Data Science</div>
+          <div class="wc-desc">Understand machine learning concepts, Python for data, and build predictive models.</div>
+        </div>
+        <div class="wc-body">
+          <div class="wc-tags">
+            <span class="wc-tag" style="background:#eef3fd;color:#185fa5;border-color:#b5d4f4;">Python</span>
+            <span class="wc-tag" style="background:#eef3fd;color:#185fa5;border-color:#b5d4f4;">ML</span>
+            <span class="wc-tag" style="background:#eef3fd;color:#185fa5;border-color:#b5d4f4;">Data Analysis</span>
+          </div>
+          <div class="wc-meta">
+            <span class="wc-duration">⏱ 8 weeks · 48 hrs</span>
+            <span class="wc-level">Intermediate</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="workshop-card reveal" style="transition-delay:.2s">
+        <div class="wc-header">
+          <div class="wc-icon" style="background:#e8f5ee;">📱</div>
+          <div class="wc-title">App Development</div>
+          <div class="wc-desc">Build and publish cross-platform mobile apps for iOS and Android from scratch.</div>
+        </div>
+        <div class="wc-body">
+          <div class="wc-tags">
+            <span class="wc-tag" style="background:#e8f5ee;color:#1d6a3e;border-color:#c0dd97;">Flutter</span>
+            <span class="wc-tag" style="background:#e8f5ee;color:#1d6a3e;border-color:#c0dd97;">Dart</span>
+            <span class="wc-tag" style="background:#e8f5ee;color:#1d6a3e;border-color:#c0dd97;">Firebase</span>
+          </div>
+          <div class="wc-meta">
+            <span class="wc-duration">⏱ 7 weeks · 42 hrs</span>
+            <span class="wc-level">Beginner friendly</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="workshop-card reveal" style="transition-delay:.3s">
+        <div class="wc-header">
+          <div class="wc-icon" style="background:#fefbe8;">🚀</div>
+          <div class="wc-title">Career Skills</div>
+          <div class="wc-desc">Resume crafting, interview preparation, LinkedIn optimisation, and networking strategies.</div>
+        </div>
+        <div class="wc-body">
+          <div class="wc-tags">
+            <span class="wc-tag" style="background:#fefbe8;color:#854f0b;border-color:#fac775;">Resume</span>
+            <span class="wc-tag" style="background:#fefbe8;color:#854f0b;border-color:#fac775;">Interview</span>
+            <span class="wc-tag" style="background:#fefbe8;color:#854f0b;border-color:#fac775;">Networking</span>
+          </div>
+          <div class="wc-meta">
+            <span class="wc-duration">⏱ 2 weeks · 12 hrs</span>
+            <span class="wc-level">All levels</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section id="benefits">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-tag">Why attend</div>
+      <h2>Built for student <em>success</em></h2>
+      <p class="section-lead">Everything about Skill School is designed to maximise your outcomes, not just your attendance.</p>
+    </div>
+    <div class="benefits-grid">
+      <div class="benefit-card reveal">
+        <div class="benefit-icon">🏆</div>
+        <div class="benefit-title">Industry-Recognised Certificate</div>
+        <div class="benefit-desc">Earn a verified certificate on completion that carries real weight with recruiters and employers across India.</div>
+      </div>
+      <div class="benefit-card reveal" style="transition-delay:.1s">
+        <div class="benefit-icon">👨‍💻</div>
+        <div class="benefit-title">Expert Instructors</div>
+        <div class="benefit-desc">Learn from practitioners who are currently working in the industry — not just academics teaching from textbooks.</div>
+      </div>
+      <div class="benefit-card reveal" style="transition-delay:.2s">
+        <div class="benefit-icon">🛠</div>
+        <div class="benefit-title">Build a Real Portfolio</div>
+        <div class="benefit-desc">Walk away with finished projects you built yourself — the best proof of your skills for any job application.</div>
+      </div>
+      <div class="benefit-card reveal" style="transition-delay:.3s">
+        <div class="benefit-icon">💬</div>
+        <div class="benefit-title">1-on-1 Mentorship</div>
+        <div class="benefit-desc">Each cohort gets dedicated mentor support throughout the workshop — ask questions, get feedback, grow faster.</div>
+      </div>
+      <div class="benefit-card reveal" style="transition-delay:.4s">
+        <div class="benefit-icon">📍</div>
+        <div class="benefit-title">Right at Your Campus</div>
+        <div class="benefit-desc">No commuting, no extra cost. We partner with your college to deliver training where you already are.</div>
+      </div>
+      <div class="benefit-card reveal" style="transition-delay:.5s">
+        <div class="benefit-icon">🤝</div>
+        <div class="benefit-title">Hiring Partner Network</div>
+        <div class="benefit-desc">Gain access to our exclusive network of startups and companies actively hiring from our alumni pool.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REGISTRATION -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-tag">Join us</div>
+      <h2>Register for a <em>workshop</em></h2>
+    </div>
+    <div class="reg-grid reveal">
+      <div class="reg-info">
+        <p>Fill in the form and our team will reach out within 48 hours with workshop details, schedules, and next steps for your college.</p>
+        <div class="contact-list">
+          <div class="contact-item">
+            <div class="contact-icon">📧</div>
+            <div>
+              <div class="contact-label">Email us</div>
+              <div class="contact-val">hello@skillschool.in</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div>
+              <div class="contact-label">Call us</div>
+              <div class="contact-val">+91 98765 43210</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div>
+              <div class="contact-label">Based in</div>
+              <div class="contact-val">Bengaluru, India · India-wide outreach</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reg-form-wrap">
+        <div class="form-title">Get Registered</div>
+        <div class="form-sub">We'll confirm your spot within 48 hours</div>
+
+        <form id="reg-form" action="/api/register" method="POST" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Full Name *</label>
+              <input type="text" id="name" name="name" placeholder="Rahul Sharma" required minlength="2">
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" name="email" placeholder="you@college.edu" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="phone">Phone Number *</label>
+              <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" required pattern="[0-9+\s\-]{10,15}">
+            </div>
+            <div class="form-group">
+              <label for="college">College Name *</label>
+              <input type="text" id="college" name="college" placeholder="VIT, SRM, Manipal…" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="workshop">Workshop Interested In *</label>
+            <select id="workshop" name="workshop" required>
+              <option value="" disabled selected>Select a workshop</option>
+              <option value="web-dev">Web Development</option>
+              <option value="ai-data">AI & Data Science</option>
+              <option value="app-dev">App Development</option>
+              <option value="career">Career Skills</option>
+              <option value="unsure">Not sure yet — help me choose</option>
+            </select>
+          </div>
+          <button type="submit" class="btn-submit">Register for Workshop →</button>
+          <p class="form-note">🔒 Your information is safe with us. No spam, ever.</p>
+        </form>
+
+        <div class="success-msg" id="success-msg">
+          <div class="success-icon">🎉</div>
+          <div class="success-title">You're registered!</div>
+          <div class="success-text">We'll be in touch within 48 hours with your next steps. Check your email.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="logo" href="#home">
+          <div class="logo-mark">S</div>
+          Skill School
+        </a>
+        <p>Practical workshops for students, delivered on-campus across India. Bridging classrooms and careers, one skill at a time.</p>
+        <div class="social-links">
+          <a class="social-link" href="#" aria-label="Twitter">𝕏</a>
+          <a class="social-link" href="#" aria-label="LinkedIn">in</a>
+          <a class="social-link" href="#" aria-label="Instagram">📷</a>
+          <a class="social-link" href="#" aria-label="YouTube">▶</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Quick Links</div>
+        <ul class="footer-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#workshops">Workshops</a></li>
+          <li><a href="#benefits">Benefits</a></li>
+          <li><a href="#contact">Register</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Workshops</div>
+        <ul class="footer-links">
+          <li><a href="#workshops">Web Development</a></li>
+          <li><a href="#workshops">AI & Data Science</a></li>
+          <li><a href="#workshops">App Development</a></li>
+          <li><a href="#workshops">Career Skills</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <div class="footer-contact-item">📧 hello@skillschool.in</div>
+        <div class="footer-contact-item">📞 +91 98765 43210</div>
+        <div class="footer-contact-item">📍 Bengaluru, Karnataka, India</div>
+        <div class="footer-contact-item">🕐 Mon–Sat, 9am–6pm IST</div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 Skill School. All rights reserved.</div>
+      <div class="footer-copy">Made with ♥ for students across India</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu
+  const ham = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  ham.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Form
+  const form = document.getElementById('reg-form');
+  const successMsg = document.getElementById('success-msg');
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    const btn = form.querySelector('.btn-submit');
+    btn.textContent = 'Sending…';
+    btn.disabled = true;
+    // Simulate async — replace with real fetch('/api/register', { method:'POST', body: new FormData(form) })
+    setTimeout(() => {
+      form.style.display = 'none';
+      successMsg.classList.add('show');
+    }, 1200);
+  });
+
+  // Nav active state on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 100) current = s.id; });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--ink)' : '';
+    });
+  });
+</script>
+</body>
+</html>
